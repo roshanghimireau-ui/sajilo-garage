@@ -160,9 +160,12 @@ function loadScan(url) {
   if (!scanCache[url]) scanCache[url] = loadScanOnce(url);
   return scanCache[url].then(scan => scan.clone());
 }
+// Paths from the admin panel start with "/" – remove it so they work inside any folder
+const assetUrl = path => (path || "").replace(/^\/+/, "");
+
 function loadScanOnce(url) {
   return new Promise((resolve, reject) => {
-    gltfLoader.load(url, gltf => {
+    gltfLoader.load(assetUrl(url), gltf => {
       const model = gltf.scene;
       const box3 = new THREE.Box3().setFromObject(model);
       const size = box3.getSize(new THREE.Vector3());

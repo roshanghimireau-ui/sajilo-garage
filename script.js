@@ -363,10 +363,16 @@ const BIKE_PLACEHOLDER = `
     <span>Add photo</span>
   </div>`;
 
+// The admin panel saves paths like "/images/bikes/photo.jpg". The "/" at the start
+// means "top of the website", which breaks when the site sits inside a folder
+// (e.g. Live Server opened on a parent folder). Removing it makes the path
+// relative to index.html, which works everywhere.
+const assetUrl = path => (path || "").replace(/^\/+/, "");
+
 // Make an <img> that swaps itself for the placeholder if the file is missing
 function bikeImage(src, alt) {
   const img = document.createElement("img");
-  img.src = src;
+  img.src = assetUrl(src);
   img.alt = alt;
   img.loading = "lazy";
   img.onerror = () => { img.outerHTML = BIKE_PLACEHOLDER; };
