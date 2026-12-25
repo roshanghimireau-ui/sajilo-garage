@@ -279,10 +279,21 @@ drop policy if exists admin_all on bookings;          create policy admin_all on
 drop policy if exists admin_read on admins;           create policy admin_read on admins           for select to authenticated using (is_admin());
 -- (Admins are added only here in the SQL editor, never from the website.)
 
+-- Table access. (Works whether or not "Grant API access to new tables
+-- automatically" was ticked when the project was created.)
+-- Customers (anon): no table access at all – only the 3 functions below.
+-- Logged-in users: allowed to try, but RLS above lets only admins through.
+revoke all on staff, roster, service_durations, settings, day_rules, bookings, admins from anon;
+grant select, insert, update, delete on staff, roster, service_durations, settings, day_rules, bookings to authenticated;
+grant select on admins to authenticated;
+revoke insert, update, delete on admins from authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- Functions: customers may only use the 3 public ones
 revoke execute on function free_staff(date, time, time)  from public, anon, authenticated;
 revoke execute on function service_minutes(text)         from public, anon, authenticated;
 revoke execute on function garage_now()                  from public, anon;
+grant  execute on function garage_now()                  to authenticated;
 grant  execute on function get_day_info(date)                to anon, authenticated;
 grant  execute on function get_available_slots(text, date)   to anon, authenticated;
 grant  execute on function book_slot(text, text, text, text, date, time, boolean, text) to anon, authenticated;
