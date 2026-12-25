@@ -3,7 +3,7 @@
 // =====================================================
 
 // Put the garage's WhatsApp number here: 977 + number, no + or spaces
-const WHATSAPP_NUMBER = "9779800000000";
+const WHATSAPP_NUMBER = (window.GARAGE_CONFIG && window.GARAGE_CONFIG.whatsapp) || "9779800000000";
 
 
 // ===== 1. THE PARTS THAT HANG ON THE RAIL =====
@@ -296,7 +296,10 @@ services.forEach(s => {
   card.querySelector("h3").textContent = s.name;
   card.querySelector("p").textContent = s.detail;
   // "Book this" picks this service in the form automatically
-  card.querySelector(".service-book").addEventListener("click", () => { serviceSelect.value = s.name; });
+  card.querySelector(".service-book").addEventListener("click", () => {
+    serviceSelect.value = s.name;
+    serviceSelect.dispatchEvent(new Event("change"));   // booking.js then loads free times
+  });
   grid.appendChild(card);
 
   // Dropdown option
@@ -308,37 +311,8 @@ services.forEach(s => {
 }
 
 
-// ===== 4. BOOKING FORM → WHATSAPP =====
-
-const form = document.getElementById("booking-form");
-const dateInput = document.getElementById("b-date");
-
-// Don't allow booking a date in the past
-const today = new Date();
-dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
-
-form.addEventListener("submit", e => {
-  e.preventDefault();   // stop the page reloading
-
-  const value = id => document.getElementById(id).value.trim();
-  const pickup = document.getElementById("b-pickup").checked;
-
-  // Build the message line by line
-  const lines = [
-    "Namaste! I want to book a service 🏍️",
-    `Name: ${value("b-name")}`,
-    `Phone: ${value("b-phone")}`,
-    `Bike: ${value("b-bike")}`,
-    `Service: ${value("b-service")}`,
-    `Date: ${value("b-date")}`,
-    `Pick & drop: ${pickup ? "Yes" : "No"}`
-  ];
-  if (value("b-notes")) lines.push(`Notes: ${value("b-notes")}`);
-
-  // encodeURIComponent makes spaces, emojis and new lines safe inside a link
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-  window.open(url, "_blank");
-});
+// ===== 4. BOOKING FORM =====
+// Moved to booking.js (it now checks real free times in the database).
 
 
 // ===== 5. BIKES FOR SALE (cards + details pop-up, from data/bikes.json) =====

@@ -107,38 +107,56 @@
     </div>
   </section>
 
-  <!-- ===== BOOKING FORM → opens WhatsApp ===== -->
+  <!-- ===== BOOKING FORM (booking.js) ===== -->
+  <!-- With Supabase set up: shows real free times and books them.
+       Without it: works like before and opens WhatsApp. -->
   <section id="book" class="section book">
     <div class="book-text">
       <h2>Book a service</h2>
-      <p>Fill this in and press the button. WhatsApp opens with your booking message already written. Just press send.</p>
+      <p id="book-intro">Pick a service and a day to see the free times. Your booking is saved straight away and you get a booking number.</p>
+      <ul class="book-points">
+        <li>⏱️ Times shown are really free – no double booking</li>
+        <li>🔧 Shows how many mechanics are free at each time</li>
+        <li>📱 Booking number to show on WhatsApp</li>
+      </ul>
     </div>
 
-    <form id="booking-form" class="book-form">
-      <label>Your name
-        <input type="text" id="b-name" required placeholder="e.g. Ram Thapa">
-      </label>
-      <label>Phone
-        <input type="tel" id="b-phone" required placeholder="98XXXXXXXX">
-      </label>
-      <label>Bike model
-        <input type="text" id="b-bike" required placeholder="e.g. Pulsar 150, Dio, Apache">
-      </label>
+    <form id="booking-form" class="book-form" novalidate>
       <label>Service
-        <!-- options are added by script.js from services.js -->
+        <!-- options are added by script.js from data/services.json -->
         <select id="b-service" required></select>
       </label>
-      <label>Preferred date
+      <label>Day
         <input type="date" id="b-date" required>
       </label>
+
+      <!-- Free times appear here -->
+      <div class="full slot-area" id="slot-area" aria-live="polite">
+        <p class="slot-msg">Choose a service and a day to see free times.</p>
+      </div>
+      <input type="hidden" id="b-time">
+
+      <label>Your name
+        <input type="text" id="b-name" required maxlength="80" placeholder="e.g. Ram Thapa" autocomplete="name">
+      </label>
+      <label>Phone
+        <input type="tel" id="b-phone" required maxlength="20" placeholder="98XXXXXXXX" autocomplete="tel">
+      </label>
+      <label>Bike model
+        <input type="text" id="b-bike" required maxlength="80" placeholder="e.g. Pulsar 150, Dio, Apache">
+      </label>
       <label class="check">
-        <input type="checkbox" id="b-pickup"> I need pick & drop
+        <input type="checkbox" id="b-pickup"> I need pick &amp; drop
       </label>
       <label class="full">Problem / notes (optional)
-        <textarea id="b-notes" rows="3" placeholder="e.g. brake making noise, starting problem"></textarea>
+        <textarea id="b-notes" rows="3" maxlength="500" placeholder="e.g. brake making noise, starting problem"></textarea>
       </label>
-      <button type="submit" class="btn btn-whatsapp full">Send booking on WhatsApp</button>
+      <p class="full form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-whatsapp full" id="book-btn">Book this time</button>
     </form>
+
+    <!-- Shown after booking -->
+    <div class="booking-result full" id="booking-result" hidden></div>
   </section>
 
   <!-- ===== CONTACT ===== -->
@@ -195,9 +213,13 @@
   </div>
 
   <!-- Data first, then the code that uses it -->
+  <!-- Settings (Supabase keys + WhatsApp number), then the Supabase library -->
+  <script src="config.js"></script>
+  <script src="lib/supabase.js"></script>
   <!-- data.js loads data/services.json and data/bikes.json (edited in the admin panel) -->
   <script src="data.js"></script>
   <script src="script.js"></script>
+  <script src="booking.js"></script>
 
   <!-- three.js (3D library) lives in the lib/ folder. The importmap tells the
        browser where "three" is, so bikes3d.js can import it. -->

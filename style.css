@@ -483,3 +483,56 @@ footer { text-align: center; padding: 2rem; color: var(--muted); border-top: 1px
 /* Small fixes */
 .bikes-grid[hidden] { display: none; }
 body { overflow-x: clip; }   /* the full-width showroom must not cause sideways scrolling */
+
+/* ===== LIVE BOOKING: time slots + result ===== */
+.book-points { list-style: none; margin-top: 1rem; display: grid; gap: 0.4rem; color: var(--muted); }
+.book-points[hidden], .slot-area[hidden], .book-form[hidden], .booking-result[hidden], .form-error[hidden] { display: none; }
+
+.slot-area {
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 0.9rem;
+}
+.slot-msg { color: var(--muted); font-size: 0.92rem; }
+.slot-msg.loading { animation: pulse 1.2s ease-in-out infinite; }
+.slot-msg.bad { color: #b3261e; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+.slot-head { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.5rem; }
+.slot-note { background: #fff4cc; color: #6b5300; border-radius: 10px; padding: 0.45rem 0.7rem; font-size: 0.85rem; margin-bottom: 0.6rem; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0.5rem; }
+.slot-btn {
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+}
+.slot-btn strong { font-size: 0.98rem; }
+.slot-btn small { font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
+.slot-btn small.free { color: #1f7a3f; font-weight: 600; }
+.slot-btn:hover { border-color: var(--accent); }
+.slot-btn.selected { border-color: var(--accent); background: #fff1eb; box-shadow: 0 0 0 2px rgba(255, 90, 31, 0.25); }
+.form-error { background: #fdecea; color: #8c1d18; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+.book-form button[disabled] { opacity: 0.6; cursor: wait; }
+
+.booking-result {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.result-icon { font-size: 2.6rem; line-height: 1; }
+.booking-result h3 { font-size: 1.5rem; margin: 0.5rem 0; }
+.result-ref { font-size: 1.05rem; }
+.result-ref strong { font-family: "Space Grotesk", monospace; font-size: 1.4rem; letter-spacing: 0.12em; color: var(--accent); }
+.result-when { font-weight: 600; margin: 0.4rem 0; }
+.result-help { color: var(--muted); max-width: 420px; margin: 0 auto 1.2rem; }
+.result-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
