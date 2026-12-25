@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sajilo Moto Garage – Bike & Scooter Service, Letang</title>
+  <meta name="description" content="Bike and scooter servicing, repairs, puncture fix and bluebook renewal help in Letang, Nepal. Clear prices, book on WhatsApp.">
+  <!-- Font from Google Fonts (falls back to system font when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-mark">S</span> Sajilo Moto Garage
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#bikes">Bikes for sale</a>
+      <a href="#how">How it works</a>
+      <a href="#book">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+9779800000000" class="btn btn-small">📞 Call now</a>
+  </header>
+
+  <!-- ===== HERO with the hanging rail ===== -->
+  <section class="hero">
+    <p class="eyebrow">Bike & scooter service · Letang, Morang</p>
+    <h1>Fixed right.<br><span>Ridden right.</span></h1>
+    <p class="hero-sub">Servicing, repairs and puncture fixes with honest prices shown upfront. Book on WhatsApp in one minute.</p>
+    <div class="hero-buttons">
+      <a href="#book" class="btn">Book a service</a>
+      <a href="#services" class="btn btn-ghost">See prices</a>
+    </div>
+
+    <!-- The rail: script.js draws the rope and hangs the tools on it -->
+    <div class="rail" id="rail" aria-label="Tools and parts hanging on a rail. Drag to move them.">
+      <svg class="rope" id="rope-svg" aria-hidden="true">
+        <path id="rope-path" d=""></path>
+      </svg>
+      <div id="rail-items"></div>
+    </div>
+    <p class="rail-hint">← Drag the rail · tap a part for its price →</p>
+  </section>
+
+  <!-- ===== SERVICES & PRICES ===== -->
+  <section id="services" class="section">
+    <h2>Services & prices</h2>
+    <p class="section-sub">Labour prices. Parts and oil are charged at shop price, and we always ask before replacing anything.</p>
+    <!-- script.js builds these cards from services.js -->
+    <div id="services-grid" class="services-grid"></div>
+  </section>
+
+  <!-- ===== BIKES FOR SALE ===== -->
+  <section id="bikes" class="section">
+    <h2>Bikes for sale</h2>
+    <p class="section-sub">Checked and serviced in our garage. Tap a bike to turn it around in 3D and see full details.</p>
+
+    <!-- 3D showroom: bikes3d.js draws the bikes on this canvas -->
+    <div id="showroom" class="showroom" hidden>
+      <canvas id="showroom-canvas" aria-label="3D bikes for sale. Drag to move, tap a bike for details."></canvas>
+      <div id="showroom-tags" class="showroom-tags"></div>
+    </div>
+    <p class="rail-hint showroom-hint">← Drag the bikes · tap one to see it in 3D →</p>
+
+    <!-- Normal photo cards: shown only on old phones that can't do 3D -->
+    <div id="bikes-grid" class="bikes-grid"></div>
+
+    <!-- Quick list of bikes: easy for keyboard users, opens the same pop-up -->
+    <div id="bike-chips" class="bike-list"></div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how" class="section how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Book</h3>
+        <p>Fill the form below or send us a WhatsApp. Tell us your bike and the problem.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>We service</h3>
+        <p>Drop your bike at the garage, or we pick it up. We call you before any extra work.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Ride away</h3>
+        <p>Pay when it's done. Clean bike, smooth ride, no surprises on the bill.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section class="section">
+    <h2>Why riders choose us</h2>
+    <div class="why-grid">
+      <div class="why"><span>🏷️</span><h3>Prices upfront</h3><p>Every service price is on this page. No guessing.</p></div>
+      <div class="why"><span>🔩</span><h3>Genuine parts</h3><p>We show you the old part and the new one.</p></div>
+      <div class="why"><span>⏱️</span><h3>Same-day service</h3><p>Most servicing done in a few hours.</p></div>
+      <div class="why"><span>🛵</span><h3>Pick & drop</h3><p>Busy? We collect your bike and bring it back.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING FORM → opens WhatsApp ===== -->
+  <section id="book" class="section book">
+    <div class="book-text">
+      <h2>Book a service</h2>
+      <p>Fill this in and press the button. WhatsApp opens with your booking message already written. Just press send.</p>
+    </div>
+
+    <form id="booking-form" class="book-form">
+      <label>Your name
+        <input type="text" id="b-name" required placeholder="e.g. Ram Thapa">
+      </label>
+      <label>Phone
+        <input type="tel" id="b-phone" required placeholder="98XXXXXXXX">
+      </label>
+      <label>Bike model
+        <input type="text" id="b-bike" required placeholder="e.g. Pulsar 150, Dio, Apache">
+      </label>
+      <label>Service
+        <!-- options are added by script.js from services.js -->
+        <select id="b-service" required></select>
+      </label>
+      <label>Preferred date
+        <input type="date" id="b-date" required>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="b-pickup"> I need pick & drop
+      </label>
+      <label class="full">Problem / notes (optional)
+        <textarea id="b-notes" rows="3" placeholder="e.g. brake making noise, starting problem"></textarea>
+      </label>
+      <button type="submit" class="btn btn-whatsapp full">Send booking on WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section contact">
+    <div class="contact-info">
+      <h2>Find us</h2>
+      <p>📍 Main Road, Letang, Morang, Nepal</p>
+      <p>📞 <a href="tel:+9779800000000">+977 980-000-0000</a></p>
+      <table class="hours">
+        <tr><td>Sunday – Friday</td><td>8:00 am – 6:30 pm</td></tr>
+        <tr><td>Saturday</td><td>Emergency only</td></tr>
+      </table>
+      <a href="https://wa.me/9779800000000" target="_blank" class="btn btn-whatsapp">Chat on WhatsApp</a>
+    </div>
+    <!-- Google Map: change "Letang, Morang" to the garage's exact location -->
+    <iframe class="map" title="Map to the garage" loading="lazy"
+      src="https://maps.google.com/maps?q=Letang,%20Morang,%20Nepal&z=14&output=embed"></iframe>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Sajilo Moto Garage, Letang</p>
+  </footer>
+
+  <!-- ===== BIKE DETAILS POP-UP (filled in by script.js) ===== -->
+  <div id="bike-modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <button class="modal-close" aria-label="Close">&times;</button>
+
+      <!-- Left: photos / 3D -->
+      <div class="modal-media">
+        <div class="m-stage" id="m-stage">
+          <button class="m-arrow prev" aria-label="Previous photo">‹</button>
+          <div id="m-view" class="m-view"></div>
+          <button class="m-arrow next" aria-label="Next photo">›</button>
+        </div>
+        <div id="m-thumbs" class="m-thumbs"></div>
+      </div>
+
+      <!-- Right: details -->
+      <div class="modal-info">
+        <p id="m-badge" class="m-badge"></p>
+        <h3 id="m-title"></h3>
+        <p class="m-price"><span id="m-price"></span> <small id="m-nego"></small></p>
+        <table id="m-specs" class="m-specs"></table>
+        <h4>Features</h4>
+        <ul id="m-features" class="m-features"></ul>
+        <p id="m-desc" class="m-desc"></p>
+        <div class="m-actions">
+          <a id="m-whatsapp" class="btn btn-whatsapp" target="_blank">Ask on WhatsApp</a>
+          <a href="tel:+9779800000000" class="btn btn-ghost">📞 Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data first, then the code that uses it -->
+  <!-- data.js loads data/services.json and data/bikes.json (edited in the admin panel) -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- three.js (3D library) lives in the lib/ folder. The importmap tells the
+       browser where "three" is, so bikes3d.js can import it. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.min.js",
+        "three/addons/": "./lib/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="bikes3d.js"></script>
+</body>
+</html>

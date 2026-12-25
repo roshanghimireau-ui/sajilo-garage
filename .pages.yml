@@ -1,0 +1,112 @@
+# =====================================================
+#  PAGES CMS SETTINGS – this file builds the admin panel
+#  Pages CMS reads it and shows a form for each item under "content".
+#  Docs: https://pagescms.org/docs/
+# =====================================================
+
+# Where uploaded files are saved in the repository
+media:
+  - name: photos
+    label: Bike photos
+    input: images/bikes        # folder in the repository
+    output: /images/bikes      # path written into bikes.json
+    categories: [image]
+    maxsize: 5MB
+
+  - name: models
+    label: 3D scans
+    input: models
+    output: /models
+    extensions: [glb]
+    maxsize: 25MB              # keep scans small so phones load them fast
+
+content:
+  # ---------- BIKES FOR SALE ----------
+  - name: bikes
+    label: Bikes for sale
+    icon: bike
+    type: file
+    path: data/bikes.json
+    list: true                 # the file is a list of bikes
+    fields:
+      - name: status
+        label: Status
+        type: select
+        default: available
+        options:
+          values:
+            - { value: available, label: "Available" }
+            - { value: reserved, label: "Reserved" }
+            - { value: sold, label: "Sold" }
+
+      - { name: brand, label: Brand, type: string, required: true, description: "e.g. Bajaj, Honda, Yamaha" }
+      - { name: model, label: Model, type: string, required: true, description: "e.g. Pulsar 150, Dio" }
+      - { name: year, label: Year, type: number, required: true }
+      - { name: price, label: Price (Rs), type: number, required: true, description: "Numbers only, e.g. 195000" }
+      - { name: negotiable, label: Price is negotiable, type: boolean, default: true }
+      - { name: km, label: Kilometres driven, type: number }
+      - { name: owners, label: Number of owners, type: number, default: 1 }
+      - { name: engine, label: Engine, type: string, description: "e.g. 150 cc" }
+      - { name: mileage, label: Mileage, type: string, description: "e.g. 45 km/l" }
+      - { name: colour, label: Colour, type: string }
+
+      - name: condition
+        label: Condition
+        type: select
+        default: Very good
+        options:
+          values: [Like new, Very good, Good, Fair, Needs work]
+
+      - { name: bluebook, label: Bluebook / tax, type: string, description: "e.g. Renewed till 2083 Chaitra" }
+      - { name: insurance, label: Insurance, type: string, description: "e.g. Third-party, valid" }
+      - { name: lastService, label: Last service, type: string }
+      - { name: location, label: Location, type: string, default: "Letang, Morang" }
+
+      - name: features
+        label: Features
+        type: string
+        list: true
+        description: "One feature per line, e.g. New rear tyre"
+
+      - { name: description, label: Description, type: text }
+
+      - name: photos
+        label: Photos
+        type: image
+        description: "First photo is shown on the card. Front, back, sides, speedometer, engine."
+        options:
+          media: photos
+          multiple: { max: 10 }
+
+      - name: model3d
+        label: 3D scan (.glb, optional)
+        type: file
+        description: "Scan with Scaniverse → Export → GLB. Leave empty to show a drawn 3D bike."
+        options:
+          media: models
+          extensions: [glb]
+
+      - name: type
+        label: Drawn 3D shape (used when there is no scan)
+        type: select
+        default: motorbike
+        options:
+          values:
+            - { value: motorbike, label: "Motorbike" }
+            - { value: scooter, label: "Scooter" }
+
+      - { name: color3d, label: Drawn 3D colour, type: color }
+      - { name: sample, label: "Show 'Sample' badge (for demo bikes only)", type: boolean, default: false }
+
+  # ---------- SERVICES & PRICES ----------
+  - name: services
+    label: Services & prices
+    icon: tool
+    type: file
+    path: data/services.json
+    list: true
+    fields:
+      - { name: icon, label: Icon (emoji), type: string, description: "e.g. 🛠️" }
+      - { name: name, label: Service name, type: string, required: true }
+      - { name: price, label: Price, type: string, required: true, description: "e.g. Rs 1,200 – 1,800 or from Rs 150" }
+      - { name: detail, label: Details, type: text }
