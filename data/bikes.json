@@ -1,9 +1,6 @@
 [
   {
-    "sample": true,
     "status": "available",
-    "type": "motorbike",
-    "color3d": "#1f4fa8",
     "brand": "Bajaj",
     "model": "Pulsar 150",
     "year": 2019,
@@ -33,13 +30,13 @@
       "/images/bikes/pulsar-right.jpg",
       "/images/bikes/pulsar-meter.jpg"
     ],
-    "model3d": "/models/bike-scan.glb"
+    "model3d": "/models/bike-scan.glb",
+    "type": "motorbike",
+    "color3d": "#1f4fa8",
+    "sample": true
   },
   {
-    "sample": true,
     "status": "available",
-    "type": "scooter",
-    "color3d": "#2f5fa7",
     "brand": "Honda",
     "model": "Dio",
     "year": 2021,
@@ -67,13 +64,12 @@
       "/images/bikes/dio-side.jpg",
       "/images/bikes/dio-back.jpg"
     ],
-    "model3d": ""
+    "type": "scooter",
+    "color3d": "#2f5fa7",
+    "sample": true
   },
   {
-    "sample": true,
     "status": "sold",
-    "type": "motorbike",
-    "color3d": "#2b3a55",
     "brand": "Yamaha",
     "model": "FZ-S V3",
     "year": 2020,
@@ -100,6 +96,31 @@
       "/images/bikes/fz-front.jpg",
       "/images/bikes/fz-side.jpg"
     ],
-    "model3d": ""
+    "type": "motorbike",
+    "color3d": "#2b3a55",
+    "sample": true
+  },
+  {
+    "status": "available",
+    "brand": "Hero ",
+    "model": "2025",
+    "year": 2026,
+    "price": 200000,
+    "negotiable": true,
+    "km": 10000,
+    "owners": 1,
+    "engine": "125",
+    "mileage": "75km/l",
+    "colour": "Red Black",
+    "condition": "Very good",
+    "bluebook": "renewed till 2084 ashoj",
+    "insurance": "valid ",
+    "lastService": "20/12/2026",
+    "location": "Letang, Morang",
+    "photos": [
+      "/images/bikes/side-profile-view-right-868008065_930x620.avif"
+    ],
+    "type": "motorbike",
+    "sample": false
   }
 ]
