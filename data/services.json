@@ -1,0 +1,56 @@
+[
+  {
+    "icon": "🛠️",
+    "name": "Full servicing",
+    "price": "Rs 1,200 – 1,800",
+    "detail": "Oil change, air filter clean, brake & clutch adjust, chain lube and a full check-up."
+  },
+  {
+    "icon": "🛢️",
+    "name": "Engine oil change",
+    "price": "Rs 200 + oil",
+    "detail": "Choose your oil brand. We drain, refill and check for leaks."
+  },
+  {
+    "icon": "🛞",
+    "name": "Puncture repair",
+    "price": "from Rs 150",
+    "detail": "Tube puncture Rs 150. Tubeless plug Rs 300."
+  },
+  {
+    "icon": "🛑",
+    "name": "Brake service",
+    "price": "from Rs 300",
+    "detail": "Clean, adjust or replace brake shoes and pads. Disc brake bleeding."
+  },
+  {
+    "icon": "⛓️",
+    "name": "Chain clean & lube",
+    "price": "Rs 250",
+    "detail": "Deep clean, lube and tension adjust. Chain kit fitting from Rs 500."
+  },
+  {
+    "icon": "🔌",
+    "name": "Electrical & starting",
+    "price": "from Rs 300",
+    "detail": "Battery, spark plug, horn, lights and self-start problems."
+  },
+  {
+    "icon": "🧽",
+    "name": "Bike wash",
+    "price": "Rs 200",
+    "detail": "Foam wash, dry and polish. Free with full servicing."
+  },
+  {
+    "icon": "📘",
+    "name": "Bluebook renewal help",
+    "price": "Rs 500 service fee",
+    "detail": "We handle the paperwork and the queue. Tax and fees extra."
+  },
+  {
+    "icon": "🛵",
+    "name": "Pick & drop",
+    "price": "Rs 200",
+    "detail": "We collect your bike and bring it back (within 5 km)."
+  }
+]

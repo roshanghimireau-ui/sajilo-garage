@@ -1,0 +1,105 @@
+[
+  {
+    "sample": true,
+    "status": "available",
+    "type": "motorbike",
+    "color3d": "#1f4fa8",
+    "brand": "Bajaj",
+    "model": "Pulsar 150",
+    "year": 2019,
+    "price": 195000,
+    "negotiable": true,
+    "km": 28500,
+    "owners": 1,
+    "engine": "150 cc",
+    "mileage": "45 km/l",
+    "colour": "Blue / Black",
+    "condition": "Very good",
+    "bluebook": "Renewed till 2083 Chaitra",
+    "insurance": "Third-party, valid",
+    "lastService": "Full service done in our garage, Dec 2026",
+    "location": "Letang, Morang",
+    "features": [
+      "Front disc brake",
+      "New rear tyre",
+      "New chain-sprocket kit",
+      "Original paint",
+      "Both keys"
+    ],
+    "description": "Single owner, used for office travel. No accidents. Serviced regularly in our garage.",
+    "photos": [
+      "/images/bikes/pulsar-front.jpg",
+      "/images/bikes/pulsar-left.jpg",
+      "/images/bikes/pulsar-right.jpg",
+      "/images/bikes/pulsar-meter.jpg"
+    ],
+    "model3d": "/models/bike-scan.glb"
+  },
+  {
+    "sample": true,
+    "status": "available",
+    "type": "scooter",
+    "color3d": "#2f5fa7",
+    "brand": "Honda",
+    "model": "Dio",
+    "year": 2021,
+    "price": 175000,
+    "negotiable": true,
+    "km": 12300,
+    "owners": 1,
+    "engine": "110 cc",
+    "mileage": "50 km/l",
+    "colour": "Matte Blue",
+    "condition": "Like new",
+    "bluebook": "Renewed till 2083 Poush",
+    "insurance": "Comprehensive, valid till 2083 Baisakh",
+    "lastService": "Oil change and check-up, Nov 2026",
+    "location": "Letang, Morang",
+    "features": [
+      "Combi brake",
+      "LED headlight",
+      "Under-seat storage",
+      "Mobile charger fitted"
+    ],
+    "description": "Lady-owned scooter, mostly short rides in town. Very clean, no scratches.",
+    "photos": [
+      "/images/bikes/dio-front.jpg",
+      "/images/bikes/dio-side.jpg",
+      "/images/bikes/dio-back.jpg"
+    ],
+    "model3d": ""
+  },
+  {
+    "sample": true,
+    "status": "sold",
+    "type": "motorbike",
+    "color3d": "#2b3a55",
+    "brand": "Yamaha",
+    "model": "FZ-S V3",
+    "year": 2020,
+    "price": 260000,
+    "negotiable": false,
+    "km": 21000,
+    "owners": 2,
+    "engine": "149 cc",
+    "mileage": "42 km/l",
+    "colour": "Dark Matte Blue",
+    "condition": "Good",
+    "bluebook": "Renewed till 2083 Magh",
+    "insurance": "Third-party, valid",
+    "lastService": "Full service, Oct 2026",
+    "location": "Letang, Morang",
+    "features": [
+      "ABS",
+      "Bluetooth meter",
+      "Side-stand engine cut-off",
+      "New front tyre"
+    ],
+    "description": "Second owner. Minor scratch on the tank, engine in great condition.",
+    "photos": [
+      "/images/bikes/fz-front.jpg",
+      "/images/bikes/fz-side.jpg"
+    ],
+    "model3d": ""
+  }
+]
